@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>角色卡工坊｜開啟說明</title>
+<style>
+:root{--navy:#1f3864;--gold:#b58a44;--paper:#f4f1ea}
+*{box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang TC","Noto Sans TC",sans-serif;background:var(--paper);color:#1f2937;margin:0;padding:18px;line-height:1.75}
+.wrap{max-width:780px;margin:0 auto}
+.hero{background:#0b1320;color:#fff;border-radius:16px;padding:26px 24px;margin-bottom:16px;border:1px solid #c9a35c}
+.hero h1{margin:0 0 6px;font-size:25px;letter-spacing:.04em}.hero p{margin:0;color:#e7dcc6;font-size:13px}
+.card{background:#fff;border:1px solid #d8cfbd;border-radius:14px;padding:18px 20px;margin:14px 0;box-shadow:0 2px 10px rgba(60,45,20,.06)}
+h2{color:var(--navy);font-size:18px;margin:2px 0 8px}
+a.btn{display:inline-block;margin:6px 8px 6px 0;padding:12px 18px;border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+a.btn.alt{background:#8a6a2f}
+.tip{background:#fff8e8;border:1px solid #e6d3a3;border-radius:10px;padding:10px 12px;margin-top:10px;color:#5b4418;font-size:13px}
+button{border:1px solid #9aa7bd;background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13px}
+.small{color:#6b7280;font-size:12px}
+ol,ul{padding-left:22px;margin:6px 0}
+a{color:var(--navy)}
+</style></head><body><div class="wrap">
+<div class="hero">
+  <h1>角色卡工坊</h1>
+  <p>劍世界 SW2.5 角色卡製作工具｜手機／電腦皆可使用</p>
+</div>
+<div class="card">
+<h2>開始使用</h2>
+<p>建議用 <b>iPhone／iPad 的 Safari</b> 或 <b>Android 的 Chrome</b> 開啟；也可以加到主畫面，之後像 App 一樣啟動。</p>
+<p><a class="btn" href="./">進入角色卡工坊</a><a class="btn alt" href="original.html">原版手機版</a></p>
+<button type="button" onclick="copyUrl(location.href)">複製本頁網址</button>
+<button type="button" onclick="copyUrl(location.href.replace(/guide\.html.*$/,''))">複製角色卡工坊網址</button>
+<span id="copymsg" class="small"></span>
+</div>
+<div class="card">
+<h2>iPhone 微信怎麼開？</h2>
+<ol>
+<li>直接開啟收到的 <b>連結</b>（不要把 HTML 當檔案傳到微信）。</li>
+<li>點右上角「…」→「在 Safari 中開啟」（部分版本為「在預設瀏覽器中開啟」）。</li>
+<li>如果菜單沒有這個選項：點「…」→「複製連結」，再貼到 Safari 開啟；或按上方「複製本頁網址」。</li>
+</ol>
+<div class="tip"><b>為什麼 iPhone 微信沒有「用瀏覽器打開」按鈕？</b><br>
+iPhone 微信直接打開 HTML 檔的「檔案預覽」不會執行互動腳本，也沒有「在 Safari 中開啟」選項；iOS 也不允許網頁用按鈕強制叫出 Safari。這是微信與 iOS 的限制，不是檔案損壞。改用這個 HTTPS 網址即可在 Safari 正常使用。</div>
+</div>
+<div class="card">
+<h2>功能與資料</h2>
+<ul>
+<li>10 步建卡流程：種族 → 基本資料 → 背景 → 能力值 → 技能 → 信仰與語言 → 戰鬥特技 → 魔法 → 裝備 → 完成與匯出。</li>
+<li>支援桌機／手機版面、種族設定與身高提示、經驗點引導、效果詳情、存檔口令。</li>
+<li>匯出 Excel、Word、PNG 角色卡、效果詳情與可填角色卡；手機版 Excel 已修正 Excel 修復警告、公式與繪圖。</li>
+<li>所有角色資料只儲存在你的瀏覽器本機（localStorage）；本網站不會上傳或收集角色資料。跨裝置請用「存檔口令」。</li>
+</ul>
+<p class="small">本頁與角色卡工坊的規則資料、轉譯 PDF 僅供個人團務使用；如權利人要求，將移除相關內容。</p>
+</div>
+<p class="small">原始碼與使用說明：<a href="https://github.com/victorlinlc/sw25-character-forge">GitHub 儲存庫</a>（請見儲存庫首頁 README）。</p>
+</div>
+<script>
+async function copyUrl(u){
+  let ok=false;
+  try{ await navigator.clipboard.writeText(u); ok=true; }catch(e){}
+  if(!ok){ try{ const ta=document.createElement('textarea'); ta.value=u; ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); ta.remove(); }catch(e){} }
+  const m=document.getElementById('copymsg'); if(m) m.textContent=ok?'已複製：'+u:'無法自動複製，請手動選取網址。';
+}
+</script></body></html>
